@@ -1,0 +1,67 @@
+name: packages
+
+on:
+  push:
+    paths-ignore: ["*.md"]
+  pull_request:
+    paths-ignore: ["*.md"]
+  workflow_dispatch:
+  schedule:
+    # a new stable release gets its packages without anyone asking, and the
+    # development version changes its kernel every few days
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: OpenWrt ${{ matrix.openwrt }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # A kernel module fits one release only: the current stable one, the
+        # one before, and the development version.
+        openwrt: [stable, 25.12.6, snapshot]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the tools the SDK needs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential file gawk libncurses-dev python3-setuptools \
+            rsync unzip wget zstd
+
+      - name: Build the packages and try them
+        run: ./build.sh ${{ matrix.openwrt }} "$RUNNER_TEMP/openwrt"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openwrt-${{ matrix.openwrt }}
+          path: ${{ runner.temp }}/openwrt/packages/*.tar.gz
+          if-no-files-found: error
+
+  release:
+    name: Release
+    needs: build
+    # what was built is published, even when one version failed
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+
+      - name: Replace the archives of the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view packages > /dev/null ||
+            gh release create packages --title "Packages" \
+              --notes "The latest packages of each OpenWrt version. This is a draft: on a WRT1900AC there is a good chance that they do not work as they are, see the README."
+          gh release upload packages --clobber ./*.tar.gz
