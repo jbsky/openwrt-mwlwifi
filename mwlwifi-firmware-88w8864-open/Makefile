@@ -8,7 +8,7 @@ PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL:=https://github.com/jbsky/88w8864-open
-PKG_SOURCE_VERSION:=ec595aa55505a6e44df35f3f9833bfa9c4e45e66
+PKG_SOURCE_VERSION:=adda9b24b1c2f2eee3e432e83ec13ae94c1739d0
 # the hash of the archive changes with the OpenWrt version; the commit id does not
 PKG_MIRROR_HASH:=skip
 
