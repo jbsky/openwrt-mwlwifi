@@ -9,7 +9,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=mwlwifi
-PKG_RELEASE:=2
+PKG_RELEASE:=3
 
 PKG_LICENSE:=GPL-2.0-only
 PKG_LICENSE_FILES:=
@@ -17,7 +17,7 @@ PKG_LICENSE_FILES:=
 PKG_SOURCE_URL:=https://github.com/jbsky/mwlwifi
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_DATE:=2026-12-24
-PKG_SOURCE_VERSION:=a745f9a608c57c4aacdf23d7b190cdac8c816aab
+PKG_SOURCE_VERSION:=17481c3033d4c6949fa882372e5c2ebcc09f34a5
 # the hash of the archive changes with the OpenWrt version; the commit id does not
 PKG_MIRROR_HASH:=skip
 

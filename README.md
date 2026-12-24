@@ -58,7 +58,7 @@ unpack it in `/tmp`.
 
 Then switch the router off and on again: a reboot does not reset the radios.  On an 88W8864, `dmesg | grep 'beacons built'` now says
 `beacons built by mac80211 (open firmware)` for each radio with the open firmware, `by the firmware` with Marvell's.  On an 88W8964,
-`dmesg | grep 'firmware version'` says `0x903f006` with the open firmware, `0x903020c` with Marvell's.
+`dmesg | grep 'firmware version'` says `0x903f007` with the open firmware, `0x903020c` with Marvell's.
 
 ## Go back
 
