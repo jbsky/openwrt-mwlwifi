@@ -1,11 +1,11 @@
-# mwlwifi packages for OpenWrt, with an open-source firmware
+# mwlwifi packages for OpenWrt, with open-source firmwares
 
 OpenWrt packages for the Linksys WRT routers with Marvell radios: the driver of
-[kaloz/mwlwifi#434](https://github.com/kaloz/mwlwifi/pull/434) and the open-source 88W8864
-firmware it comes with, [88w8864-open](https://github.com/jbsky/88w8864-open).  OpenWrt's stable
-releases still ship the driver of February 2025.
+[kaloz/mwlwifi#434](https://github.com/kaloz/mwlwifi/pull/434) and two open-source firmwares,
+[88w8864-open](https://github.com/jbsky/88w8864-open) and
+[88w8964-open](https://github.com/jbsky/88w8964-open).
 
-**This is a draft (23 December 2026).  On a WRT1900AC there is a good chance that these packages do
+**This is a draft (24 December 2026).  On a WRT1900AC there is a good chance that these packages do
 not work as they are:** this version of the driver has not run on an 88W8864 yet, the radio of the
 WRT1900AC, WRT1900ACS and WRT1200AC.  Earlier revisions have, on a WRT1900AC v1 and a WRT1900ACS.
 This one has run on a WRT3200ACM.  Keep a cable at hand to [go back](#go-back).
@@ -13,12 +13,13 @@ This one has run on a WRT3200ACM.  Keep a cable at hand to [go back](#go-back).
 | Package | Content |
 |---|---|
 | `kmod-mwlwifi` | the driver, with the patches OpenWrt adds to it |
-| `mwlwifi-firmware-88w8864-open` | the open firmware, built from source; it takes the place of `mwlwifi-firmware-88w8864` |
+| `mwlwifi-firmware-88w8864-open` | the open firmware of the 88W8864, built from source; it takes the place of `mwlwifi-firmware-88w8864` |
+| `mwlwifi-firmware-88w8964-open` | the open firmware of the 88W8964, built from source, with the radio microcode of Marvell's; it takes the place of `mwlwifi-firmware-88w8964` |
 
 | Router | Radio | Packages |
 |---|---|---|
-| WRT1900AC v1 and v2, WRT1900ACS, WRT1200AC | 88W8864 | both, always together: this driver refuses Marvell's firmware there |
-| WRT3200ACM, WRT32X | 88W8964 | `kmod-mwlwifi` alone: Marvell's firmware stays |
+| WRT1900AC v1 and v2, WRT1900ACS, WRT1200AC | 88W8864 | `kmod-mwlwifi` and `mwlwifi-firmware-88w8864-open`, always together: this driver refuses Marvell's firmware there |
+| WRT3200ACM, WRT32X | 88W8964 | `kmod-mwlwifi`, and `mwlwifi-firmware-88w8964-open` if you wish: the driver works with Marvell's firmware too, without the mesh |
 
 ## Install
 
@@ -36,13 +37,19 @@ wget -O- https://github.com/jbsky/openwrt-mwlwifi/releases/download/packages/mwl
 Then on a WRT1900AC, WRT1900ACS or WRT1200AC, knowing the warning above:
 
 ```sh
-apk add --allow-untrusted /tmp/mwlwifi-*/*.apk && sync
+cd /tmp/mwlwifi-*/ && apk add --allow-untrusted kmod-mwlwifi-*.apk mwlwifi-firmware-88w8864-open-*.apk && sync
 ```
 
-and on a WRT3200ACM or WRT32X:
+and on a WRT3200ACM or WRT32X, with the open firmware:
 
 ```sh
-apk add --allow-untrusted /tmp/mwlwifi-*/kmod-mwlwifi-*.apk && sync
+cd /tmp/mwlwifi-*/ && apk add --allow-untrusted kmod-mwlwifi-*.apk mwlwifi-firmware-88w8964-open-*.apk && sync
+```
+
+or with Marvell's, that the router already has:
+
+```sh
+cd /tmp/mwlwifi-*/ && apk add --allow-untrusted kmod-mwlwifi-*.apk && sync
 ```
 
 If the router cannot reach the Internet, take the archive from the
@@ -50,7 +57,8 @@ If the router cannot reach the Internet, take the archive from the
 unpack it in `/tmp`.
 
 Then switch the router off and on again: a reboot does not reset the radios.  On an 88W8864, `dmesg | grep 'beacons built'` now says
-`beacons built by mac80211 (open firmware)` for each radio.
+`beacons built by mac80211 (open firmware)` for each radio.  On an 88W8964,
+`dmesg | grep 'firmware version'` says `0x903f006` with the open firmware, `0x903020c` with Marvell's.
 
 ## Go back
 
@@ -67,7 +75,7 @@ and on a WRT3200ACM or WRT32X:
 
 ```sh
 apk update &&
-apk del kmod-mwlwifi mwlwifi-firmware-88w8964 &&
+apk del kmod-mwlwifi mwlwifi-firmware-88w8964-open mwlwifi-firmware-88w8964 &&
 apk add kmod-mwlwifi mwlwifi-firmware-88w8964 &&
 sync
 ```
@@ -102,14 +110,14 @@ It downloads the official SDK of that version and leaves the archive in
 
 - the `cfg80211` and `mac80211` modules it builds are those of the release, bit for bit: the driver
   then matches the router it goes to;
-- the firmware, compiled with Arm's own toolchain, is the released one, bit for bit;
-- the packages install on the official WRT1900ACS file system of that version, and leave it as it
-  was when they go.
+- the firmwares, compiled with Arm's own toolchain, are the released ones, bit for bit;
+- the packages install on the official WRT1900ACS and WRT3200ACM file systems of that version, and
+  leave them as they were when they go.
 
 The same runs on every push and once a week (`.github/workflows/build.yml`).
 
 In a full build tree the `mwlwifi` recipe alone is enough: the driver's repository carries the
-same open firmware, under OpenWrt's usual package name.  Add this line to `feeds.conf`:
+same open 88W8864 firmware, under OpenWrt's usual package name.  Add this line to `feeds.conf`:
 
 ```
 src-git mwlwifi https://github.com/jbsky/openwrt-mwlwifi
@@ -124,6 +132,6 @@ then let the feed's recipe take the place of OpenWrt's:
 
 ## Licences
 
-The recipes, the driver and the firmware are GPL-2.0.  The hardware tables of the firmware come
-from Marvell's image and keep Marvell's redistribution terms (`Marvell_license.txt`, in the
+The recipes, the driver and the firmware are GPL-2.0.  The hardware tables of the firmwares,
+and the radio microcode of the 88W8964, come from Marvell's images and keep Marvell's redistribution terms (`Marvell_license.txt`, in the
 package).

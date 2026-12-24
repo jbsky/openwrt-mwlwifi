@@ -2,8 +2,9 @@
 #
 # Copyright (C) 2014-2016 OpenWrt.org
 #
-# OpenWrt's own recipe and patches (package/kernel/mwlwifi, main, 4a086947f),
-# with the driver of https://github.com/kaloz/mwlwifi/pull/434.
+# OpenWrt's own recipe (package/kernel/mwlwifi, main, 4a086947f),
+# with the driver of https://github.com/kaloz/mwlwifi/pull/434, which holds
+# what OpenWrt's patches do.
 
 include $(TOPDIR)/rules.mk
 
@@ -15,8 +16,8 @@ PKG_LICENSE_FILES:=
 
 PKG_SOURCE_URL:=https://github.com/jbsky/mwlwifi
 PKG_SOURCE_PROTO:=git
-PKG_SOURCE_DATE:=2026-12-23
-PKG_SOURCE_VERSION:=1d972d5d998bfc036cdbebe9859d4d08a0cf84ab
+PKG_SOURCE_DATE:=2026-12-24
+PKG_SOURCE_VERSION:=6df452c690c3364309702c97b77a73da9117e6a7
 # the hash of the archive changes with the OpenWrt version; the commit id does not
 PKG_MIRROR_HASH:=skip
 
