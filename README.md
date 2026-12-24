@@ -5,10 +5,10 @@ OpenWrt packages for the Linksys WRT routers with Marvell radios: the driver of
 [88w8864-open](https://github.com/jbsky/88w8864-open) and
 [88w8964-open](https://github.com/jbsky/88w8964-open).
 
-**This is a draft (24 December 2026).  On a WRT1900AC there is a good chance that these packages do
-not work as they are:** this version of the driver has not run on an 88W8864 yet, the radio of the
-WRT1900AC, WRT1900ACS and WRT1200AC.  Earlier revisions have, on a WRT1900AC v1 and a WRT1900ACS.
-This one has run on a WRT3200ACM.  Keep a cable at hand to [go back](#go-back).
+**This is a draft (24 December 2026).  On a WRT1900AC, keep a cable at hand to [go back](#go-back):**
+this version of the driver ran on a v1 for a few minutes at a time only, after a warm restart, without
+a fault.  A start after a power cut is still to be tried there.  It was tested at length on a
+WRT3200ACM.
 
 | Package | Content |
 |---|---|
