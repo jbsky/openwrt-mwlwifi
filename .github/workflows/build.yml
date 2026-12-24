@@ -63,5 +63,5 @@ jobs:
         run: |
           gh release view packages > /dev/null ||
             gh release create packages --title "Packages" \
-              --notes "The latest packages of each OpenWrt version. This is a draft: on a WRT1900AC there is a good chance that they do not work as they are, see the README."
+              --notes "The latest packages of each OpenWrt version. This is a draft: on a WRT1900AC, keep a cable at hand to go back, see the README."
           gh release upload packages --clobber ./*.tar.gz

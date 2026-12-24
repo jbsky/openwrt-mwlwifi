@@ -1,7 +1,7 @@
 # mwlwifi packages for OpenWrt, with open-source firmwares
 
 OpenWrt packages for the Linksys WRT routers with Marvell radios: the driver of
-[kaloz/mwlwifi#434](https://github.com/kaloz/mwlwifi/pull/434) and two open-source firmwares,
+[kaloz/mwlwifi#440](https://github.com/kaloz/mwlwifi/pull/440) and two open-source firmwares,
 [88w8864-open](https://github.com/jbsky/88w8864-open) and
 [88w8964-open](https://github.com/jbsky/88w8964-open).
 
@@ -12,7 +12,7 @@ WRT3200ACM.
 
 | Package | Content |
 |---|---|
-| `kmod-mwlwifi` | the driver, with the patches OpenWrt adds to it |
+| `kmod-mwlwifi` | the driver; it holds what the patches of OpenWrt do |
 | `mwlwifi-firmware-88w8864-open` | the open firmware of the 88W8864, built from source; it takes the place of `mwlwifi-firmware-88w8864` |
 | `mwlwifi-firmware-88w8964-open` | the open firmware of the 88W8964, built from source, with the radio microcode of Marvell's; it takes the place of `mwlwifi-firmware-88w8964` |
 
@@ -84,7 +84,7 @@ Then off and on again.  Installing an OpenWrt image also brings OpenWrt's own pa
 
 ## Report
 
-In [kaloz/mwlwifi#434](https://github.com/kaloz/mwlwifi/pull/434): the router and its version, what
+In [kaloz/mwlwifi#440](https://github.com/kaloz/mwlwifi/pull/440): the router and its version, what
 you tried, what worked and what did not, with the output of
 
 ```sh
