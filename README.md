@@ -18,8 +18,8 @@ This one has run on a WRT3200ACM.  Keep a cable at hand to [go back](#go-back).
 
 | Router | Radio | Packages |
 |---|---|---|
-| WRT1900AC v1 and v2, WRT1900ACS, WRT1200AC | 88W8864 | `kmod-mwlwifi` and `mwlwifi-firmware-88w8864-open`, always together: this driver refuses Marvell's firmware there |
-| WRT3200ACM, WRT32X | 88W8964 | `kmod-mwlwifi`, and `mwlwifi-firmware-88w8964-open` if you wish: the driver works with Marvell's firmware too, without the mesh |
+| WRT1900AC v1 and v2, WRT1900ACS, WRT1200AC | 88W8864 | `kmod-mwlwifi`, and `mwlwifi-firmware-88w8864-open` for the mesh: the driver works with Marvell's firmware too, without it |
+| WRT3200ACM, WRT32X | 88W8964 | `kmod-mwlwifi`, and `mwlwifi-firmware-88w8964-open` for the mesh: the driver works with Marvell's firmware too, without it |
 
 ## Install
 
@@ -46,7 +46,7 @@ and on a WRT3200ACM or WRT32X, with the open firmware:
 cd /tmp/mwlwifi-*/ && apk add --allow-untrusted kmod-mwlwifi-*.apk mwlwifi-firmware-88w8964-open-*.apk && sync
 ```
 
-or with Marvell's, that the router already has:
+or, on any of them, with Marvell's firmware, that the router already has:
 
 ```sh
 cd /tmp/mwlwifi-*/ && apk add --allow-untrusted kmod-mwlwifi-*.apk && sync
@@ -57,7 +57,7 @@ If the router cannot reach the Internet, take the archive from the
 unpack it in `/tmp`.
 
 Then switch the router off and on again: a reboot does not reset the radios.  On an 88W8864, `dmesg | grep 'beacons built'` now says
-`beacons built by mac80211 (open firmware)` for each radio.  On an 88W8964,
+`beacons built by mac80211 (open firmware)` for each radio with the open firmware, `by the firmware` with Marvell's.  On an 88W8964,
 `dmesg | grep 'firmware version'` says `0x903f006` with the open firmware, `0x903020c` with Marvell's.
 
 ## Go back
