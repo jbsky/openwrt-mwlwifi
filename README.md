@@ -14,9 +14,11 @@ OpenWrt; to try what is coming and report what you see, take these.
 The `main` branch and the release always hold the latest version; there is no other branch to follow.
 
 **This is a draft (26 December 2026).  On a WRT1900AC, keep a cable at hand to [go back](#go-back):**
-this version of the driver ran on a v1 for a few minutes at a time only, after a warm restart, without
-a fault.  A start after a power cut is still to be tried there.  It was tested at length on a
-WRT3200ACM.
+the driver and the open firmware ran on a single one (v1), in service, for a day at a time, a power cut
+included.  They were tested at length on a WRT3200ACM.
+
+**If you have a mesh with an open firmware 7.2.240.39 or older on an 88W8864, update it:** its link could
+stay up and pass no traffic.  7.2.240.41 corrects that.
 
 | Package | Content |
 |---|---|
