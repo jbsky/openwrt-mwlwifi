@@ -64,11 +64,16 @@ cd /tmp/mwlwifi-*/ && apk add --allow-untrusted kmod-mwlwifi-*.apk && sync
 
 If the router cannot reach the Internet, take the archive from the
 [release](https://github.com/jbsky/openwrt-mwlwifi/releases/tag/packages), copy it to the router and
-unpack it in `/tmp`.
+unpack it in `/tmp`.  Add `--no-network` after `apk add`: without it, `apk` waits several minutes for
+each of the servers it cannot reach.
 
 Then switch the router off and on again: a reboot does not reset the radios.  On an 88W8864, `dmesg | grep 'beacons built'` now says
 `beacons built by mac80211 (open firmware)` for each radio with the open firmware, `by the firmware` with Marvell's.  On an 88W8964,
 `dmesg | grep 'firmware version'` says `0x903f007` with the open firmware, `0x903020c` with Marvell's.
+
+For 160 MHz on a WRT3200ACM or WRT32X, see
+[Country and DFS](https://github.com/jbsky/mwlwifi/tree/open-firmware#country-and-dfs-on-the-wrt3200acm-and-wrt32x):
+the country of the three radios has to agree first.
 
 ## Go back
 
@@ -127,7 +132,7 @@ It downloads the official SDK of that version and leaves the archive in
 The same runs on every push and once a week (`.github/workflows/build.yml`).
 
 In a full build tree the `mwlwifi` recipe alone is enough: the driver's repository carries the
-same open 88W8864 firmware, under OpenWrt's usual package name.  Add this line to `feeds.conf`:
+same two open firmwares, under OpenWrt's usual package names.  Add this line to `feeds.conf`:
 
 ```
 src-git mwlwifi https://github.com/jbsky/openwrt-mwlwifi
