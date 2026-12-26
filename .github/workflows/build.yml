@@ -63,5 +63,5 @@ jobs:
         run: |
           gh release view packages > /dev/null ||
             gh release create packages --title "Packages" \
-              --notes "The latest packages of each OpenWrt version. This is a draft: on a WRT1900AC, keep a cable at hand to go back, see the README."
+              --notes "The latest packages of each OpenWrt version. They are ahead of the official ones: they follow the branch of https://github.com/kaloz/mwlwifi/pull/440, still being worked on and not merged yet. This is a draft: on a WRT1900AC, keep a cable at hand to go back, see the README."
           gh release upload packages --clobber ./*.tar.gz

@@ -5,7 +5,15 @@ OpenWrt packages for the Linksys WRT routers with Marvell radios: the driver of
 [88w8864-open](https://github.com/jbsky/88w8864-open) and
 [88w8964-open](https://github.com/jbsky/88w8964-open).
 
-**This is a draft (24 December 2026).  On a WRT1900AC, keep a cable at hand to [go back](#go-back):**
+**These packages are ahead of the official ones.**  They follow the branch of
+[kaloz/mwlwifi#440](https://github.com/kaloz/mwlwifi/pull/440) while it is still being worked on: what
+they hold is not merged in `kaloz/mwlwifi` yet, and OpenWrt does not ship it.  They change with that
+branch, often before everything was tried on every router.  For a stable router, keep the packages of
+OpenWrt; to try what is coming and report what you see, take these.
+
+The `main` branch and the release always hold the latest version; there is no other branch to follow.
+
+**This is a draft (26 December 2026).  On a WRT1900AC, keep a cable at hand to [go back](#go-back):**
 this version of the driver ran on a v1 for a few minutes at a time only, after a warm restart, without
 a fault.  A start after a power cut is still to be tried there.  It was tested at length on a
 WRT3200ACM.
