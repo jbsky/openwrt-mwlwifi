@@ -16,8 +16,8 @@ PKG_LICENSE_FILES:=
 
 PKG_SOURCE_URL:=https://github.com/jbsky/mwlwifi
 PKG_SOURCE_PROTO:=git
-PKG_SOURCE_DATE:=2026-12-26
-PKG_SOURCE_VERSION:=d6fd975883024107d6e1e8755fc86be2dd1ce5c9
+PKG_SOURCE_DATE:=2026-12-27
+PKG_SOURCE_VERSION:=4ef40936a3997bd7bc76f8eb01315772d7b7ba97
 # the hash of the archive changes with the OpenWrt version; the commit id does not
 PKG_MIRROR_HASH:=skip
 
