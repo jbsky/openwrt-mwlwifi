@@ -1,5 +1,10 @@
 # mwlwifi packages for OpenWrt, with open-source firmwares
 
+[![packages](https://github.com/jbsky/openwrt-mwlwifi/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/jbsky/openwrt-mwlwifi/actions/workflows/build.yml)
+[![driver](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjbsky%2Fopenwrt-mwlwifi%2Fmain%2Fmwlwifi%2FMakefile&search=PKG_SOURCE_DATE%3A%3D%28%5CS%2B%29%5CnPKG_SOURCE_VERSION%3A%3D%28%5Cw%7B7%7D%29&replace=%241%20%242&label=driver&color=blue)](https://github.com/jbsky/mwlwifi/tree/open-firmware)
+[![88W8864 open firmware](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjbsky%2Fopenwrt-mwlwifi%2Fmain%2Fmwlwifi-firmware-88w8864-open%2FMakefile&search=PKG_VERSION%3A%3D%28%5CS%2B%29&replace=%241&label=88W8864%20open%20firmware&color=blue)](https://github.com/jbsky/88w8864-open)
+[![88W8964 open firmware](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjbsky%2Fopenwrt-mwlwifi%2Fmain%2Fmwlwifi-firmware-88w8964-open%2FMakefile&search=PKG_VERSION%3A%3D%28%5CS%2B%29&replace=%241&label=88W8964%20open%20firmware&color=blue)](https://github.com/jbsky/88w8964-open)
+
 OpenWrt packages for the Linksys WRT routers with Marvell radios: the driver of
 [kaloz/mwlwifi#440](https://github.com/kaloz/mwlwifi/pull/440) and two open-source firmwares,
 [88w8864-open](https://github.com/jbsky/88w8864-open) and
@@ -12,6 +17,7 @@ branch, often before everything was tried on every router.  For a stable router,
 OpenWrt; to try what is coming and report what you see, take these.
 
 The `main` branch and the release always hold the latest version; there is no other branch to follow.
+The badges above give the version of the driver and of each firmware, read from the recipes themselves.
 
 **This is a draft (26 December 2026).  On a WRT1900AC, keep a cable at hand to [go back](#go-back):**
 the driver and the open firmware ran on a single one (v1), in service, for a day at a time, a power cut
@@ -69,7 +75,8 @@ each of the servers it cannot reach.
 
 Then switch the router off and on again: a reboot does not reset the radios.  On an 88W8864, `dmesg | grep 'beacons built'` now says
 `beacons built by mac80211 (open firmware)` for each radio with the open firmware, `by the firmware` with Marvell's.  On an 88W8964,
-`dmesg | grep 'firmware version'` says `0x903f007` with the open firmware, `0x903020c` with Marvell's.
+`dmesg | grep 'firmware version'` says `0x903f0` and two more digits with the open firmware (`0x903f007`
+is 9.3.240.7), `0x903020c` with Marvell's.
 
 For 160 MHz on a WRT3200ACM or WRT32X, see
 [Country and DFS](https://github.com/jbsky/mwlwifi/tree/open-firmware#country-and-dfs-on-the-wrt3200acm-and-wrt32x):
