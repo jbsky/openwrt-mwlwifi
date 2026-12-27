@@ -19,7 +19,7 @@ OpenWrt; to try what is coming and report what you see, take these.
 The `main` branch and the release always hold the latest version; there is no other branch to follow.
 The badges above give the version of the driver and of each firmware, read from the recipes themselves.
 
-**This is a draft (26 December 2026).  On a WRT1900AC, keep a cable at hand to [go back](#go-back):**
+**This is a draft (27 December 2026).  On a WRT1900AC, keep a cable at hand to [go back](#go-back):**
 the driver and the open firmware ran on a single one (v1), in service, for a day at a time, a power cut
 included.  They were tested at length on a WRT3200ACM.
 
@@ -115,8 +115,8 @@ dmesg | grep -E 'mwlwifi|ieee80211 phy'
 cat /sys/kernel/debug/ieee80211/phy*/mwlwifi/hostcmd_stats
 ```
 
-On a WRT3200ACM or WRT32X, do not read the `info` file of that directory: it stops the radio until
-the next restart, with OpenWrt's own driver too.
+With OpenWrt's own driver on a WRT3200ACM or WRT32X, do not read the `info` file of that directory: it
+stops the radio until the next restart.  The driver of these packages corrects that.
 
 ## Build
 
