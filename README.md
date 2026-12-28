@@ -42,6 +42,17 @@ firmware has the same fault.
 | WRT1900AC v1 and v2, WRT1900ACS, WRT1200AC | 88W8864 | `kmod-mwlwifi`, and `mwlwifi-firmware-88w8864-open` for the mesh: the driver works with Marvell's firmware too, without it |
 | WRT3200ACM, WRT32X | 88W8964 | `kmod-mwlwifi`, and `mwlwifi-firmware-88w8964-open` for the mesh: the driver works with Marvell's firmware too, without it |
 
+## Limits
+
+- **Both chips**: a transmit power set with `iw` or LuCI changes nothing.  TDLS must stay off.  A network with
+  WPA and WPA2 at once, TKIP and CCMP, cannot be joined on an 88W8964: choose WPA2 or WPA3.
+- **88W8864**: no 160 MHz, no MU-MIMO.
+- **88W8964**: MU-MIMO is not turned on; radar detection was never tried with a real radar; `iw set
+  bitrates` is refused.
+
+The driver has [the whole list](https://github.com/jbsky/mwlwifi/tree/open-firmware#limits), and the
+firmware of the 88W8964 [its own](https://github.com/jbsky/88w8964-open#limits).
+
 ## Install
 
 Work over a cable: the Wi-Fi stops if something goes wrong.
