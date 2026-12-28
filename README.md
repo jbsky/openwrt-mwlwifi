@@ -26,6 +26,11 @@ included.  They were tested at length on a WRT3200ACM.
 **If you have a mesh with an open firmware 7.2.240.39 or older on an 88W8864, update it:** its link could
 stay up and pass no traffic.  7.2.240.41 corrects that.
 
+**On a WRT3200ACM or a WRT32X, update an open firmware 9.3.240.13 or older:** a radio that is on without an
+access point, a client for example, could freeze until the router restarted, at a change of channel after
+the clock of the chip went back to zero, every 71 minutes.  9.3.240.14 corrects that.  Marvell's
+firmware has the same fault.
+
 | Package | Content |
 |---|---|
 | `kmod-mwlwifi` | the driver; it holds what the patches of OpenWrt do |
@@ -75,8 +80,8 @@ each of the servers it cannot reach.
 
 Then switch the router off and on again: a reboot does not reset the radios.  On an 88W8864, `dmesg | grep 'beacons built'` now says
 `beacons built by mac80211 (open firmware)` for each radio with the open firmware, `by the firmware` with Marvell's.  On an 88W8964,
-`dmesg | grep 'firmware version'` says `0x903f0` and two more digits with the open firmware (`0x903f007`
-is 9.3.240.7), `0x903020c` with Marvell's.
+`dmesg | grep 'firmware version'` says `0x903f0` and two more digits with the open firmware (`0x903f00e`
+is 9.3.240.14), `0x903020c` with Marvell's.
 
 For 160 MHz on a WRT3200ACM or WRT32X, see
 [Country and DFS](https://github.com/jbsky/mwlwifi/tree/open-firmware#country-and-dfs-on-the-wrt3200acm-and-wrt32x):
