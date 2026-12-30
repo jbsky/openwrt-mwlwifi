@@ -63,7 +63,8 @@ cd "$work"
 
 # The SDK carries the toolchain, the kernel and the package sources of that
 # version.
-get -o sha256sums "$target/sha256sums"
+rm -f sha256sums
+get_big "$target/sha256sums"
 grep '\*openwrt-sdk-.*\.tar\.zst$' sha256sums > sdk.sha256
 archive=$(sed 's/.*\*//' sdk.sha256)
 sdk=$work/sdk-$ver-$(cut -c 1-8 sdk.sha256)
