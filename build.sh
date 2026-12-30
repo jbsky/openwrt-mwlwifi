@@ -15,6 +15,7 @@ ver=$1
 work=${2:-${TMPDIR:-/tmp}/openwrt-mwlwifi}
 feed=$(cd "$(dirname "$0")" && pwd)
 server=https://downloads.openwrt.org
+mirror=https://mirror.berlin.freifunk.net/downloads.openwrt.org
 
 get()
 {
@@ -27,12 +28,29 @@ get()
 # stopped.  The caller checks the sum.
 get_big()
 {
-	for try in 1 2 3 4 5 6 7 8 9 10; do
+	for try in $(seq "${TRIES:-10}"); do
 		get --http1.1 -C - -O "$1" && return
 		echo "$1: cut (try $try)" >&2
 		sleep "${RETRY_DELAY:-15}"
 	done
 	return 1
+}
+
+# get_checked URL: the same for a file of sha256sums, which always comes from
+# the server.  The mirror first: it doesn't cut, but its snapshots may be of
+# another day, and then the sum says so.
+get_checked()
+{
+	name=${1##*/}
+	grep "\*$name\$" sha256sums > "$name.sha256"
+	rm -f "$name"
+	if TRIES=3 get_big "$mirror${1#"$server"}" &&
+		sha256sum -c "$name.sha256"; then
+		return
+	fi
+	rm -f "$name"
+	TRIES=60 get_big "$1"
+	sha256sum -c "$name.sha256"
 }
 
 if [ "$ver" = stable ]; then
@@ -69,9 +87,7 @@ grep '\*openwrt-sdk-.*\.tar\.zst$' sha256sums > sdk.sha256
 archive=$(sed 's/.*\*//' sdk.sha256)
 sdk=$work/sdk-$ver-$(cut -c 1-8 sdk.sha256)
 if [ ! -d "$sdk" ]; then
-	rm -f "$archive"
-	get_big "$target/$archive"
-	sha256sum -c sdk.sha256
+	get_checked "$target/$archive"
 	rm -rf "$sdk.part"
 	mkdir "$sdk.part"
 	tar -C "$sdk.part" --strip-components=1 -xf "$archive"
@@ -112,7 +128,9 @@ for name in cfg80211 mac80211; do
 	package=$(basename "$built/kmod-$name"-[0-9]*.apk)
 	rm -rf "$work/compare"
 	mkdir -p "$work/compare/built" "$work/compare/release"
-	get -o "$work/compare/release.apk" "$target/kmods/$kernel/$package"
+	get -o "$work/compare/release.apk" "$target/kmods/$kernel/$package" ||
+		get -o "$work/compare/release.apk" \
+			"$mirror${target#"$server"}/kmods/$kernel/$package"
 	"$apk" extract --allow-untrusted \
 		--destination "$work/compare/built" "$built/$package"
 	"$apk" extract --allow-untrusted \
@@ -158,7 +176,8 @@ for radio in 88w8864:wrt1900acs 88w8964:wrt3200acm; do
 	mkdir "$root"
 	image=$(sed -n "s/.*\*\(.*linksys_$device-targz-rootfs\.tar\.gz\)$/\1/p" \
 		"$work/sha256sums")
-	get "$target/$image" | tar -C "$root" --no-same-owner -xzf -
+	(cd "$work" && get_checked "$target/$image")
+	tar -C "$root" --no-same-owner -xzf "$work/$image"
 	content > "$work/before"
 
 	router add --no-scripts --allow-untrusted \
