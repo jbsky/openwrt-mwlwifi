@@ -22,6 +22,19 @@ get()
 	curl -sSfL --retry 3 --speed-limit 1000 --speed-time 60 "$@"
 }
 
+# get_big URL: a large file, by its own name.  The server cuts long transfers,
+# which curl doesn't take for something to try again: go on from where it
+# stopped.  The caller checks the sum.
+get_big()
+{
+	for try in 1 2 3 4 5 6 7 8 9 10; do
+		get --http1.1 -C - -O "$1" && return
+		echo "$1: cut (try $try)" >&2
+		sleep "${RETRY_DELAY:-15}"
+	done
+	return 1
+}
+
 if [ "$ver" = stable ]; then
 	ver=$(get "$server/.versions.json" |
 		sed -n 's/.*"stable_version": *"\([^"]*\)".*/\1/p')
@@ -55,7 +68,8 @@ grep '\*openwrt-sdk-.*\.tar\.zst$' sha256sums > sdk.sha256
 archive=$(sed 's/.*\*//' sdk.sha256)
 sdk=$work/sdk-$ver-$(cut -c 1-8 sdk.sha256)
 if [ ! -d "$sdk" ]; then
-	get -O "$target/$archive"
+	rm -f "$archive"
+	get_big "$target/$archive"
 	sha256sum -c sdk.sha256
 	rm -rf "$sdk.part"
 	mkdir "$sdk.part"
