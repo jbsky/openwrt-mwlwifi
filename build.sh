@@ -36,21 +36,22 @@ get_big()
 	return 1
 }
 
-# get_checked URL: the same for a file of sha256sums, which always comes from
-# the server.  The mirror first: it doesn't cut, but its snapshots may be of
-# another day, and then the sum says so.
+# get_checked URL: the same for a file of sha256sums
 get_checked()
 {
 	name=${1##*/}
 	grep "\*$name\$" sha256sums > "$name.sha256"
 	rm -f "$name"
-	if TRIES=3 get_big "$mirror${1#"$server"}" &&
-		sha256sum -c "$name.sha256"; then
-		return
-	fi
-	rm -f "$name"
-	TRIES=60 get_big "$1"
+	get_big "$1"
 	sha256sum -c "$name.sha256"
+}
+
+# signed_sums DIR: the sha256sums of this directory, signed by OpenWrt
+signed_sums()
+{
+	rm -f sha256sums sha256sums.asc
+	get_big "$1/sha256sums" && get_big "$1/sha256sums.asc" &&
+		gpgv --keyring "$work/openwrt.gpg" sha256sums.asc sha256sums
 }
 
 if [ "$ver" = stable ]; then
@@ -61,11 +62,11 @@ fi
 case $ver in
 snapshot)
 	release=SNAPSHOT
-	target=$server/snapshots/targets/mvebu/cortexa9
+	target=snapshots/targets/mvebu/cortexa9
 	;;
 *)
 	release=$ver
-	target=$server/releases/$ver/targets/mvebu/cortexa9
+	target=releases/$ver/targets/mvebu/cortexa9
 	;;
 esac
 
@@ -81,8 +82,16 @@ cd "$work"
 
 # The SDK carries the toolchain, the kernel and the package sources of that
 # version.
-rm -f sha256sums
-get_big "$target/sha256sums"
+# Everything comes from one place, as the snapshots change every day.  The
+# mirror first: the server cuts long transfers.
+gpg --batch --yes --dearmor -o openwrt.gpg "$feed/keys/openwrt-build-system.asc"
+if TRIES=3 signed_sums "$mirror/$target"; then
+	target=$mirror/$target
+else
+	signed_sums "$server/$target"
+	target=$server/$target
+fi
+echo "OpenWrt $release from $target"
 grep '\*openwrt-sdk-.*\.tar\.zst$' sha256sums > sdk.sha256
 archive=$(sed 's/.*\*//' sdk.sha256)
 sdk=$work/sdk-$ver-$(cut -c 1-8 sdk.sha256)
@@ -128,9 +137,7 @@ for name in cfg80211 mac80211; do
 	package=$(basename "$built/kmod-$name"-[0-9]*.apk)
 	rm -rf "$work/compare"
 	mkdir -p "$work/compare/built" "$work/compare/release"
-	get -o "$work/compare/release.apk" "$target/kmods/$kernel/$package" ||
-		get -o "$work/compare/release.apk" \
-			"$mirror${target#"$server"}/kmods/$kernel/$package"
+	get -o "$work/compare/release.apk" "$target/kmods/$kernel/$package"
 	"$apk" extract --allow-untrusted \
 		--destination "$work/compare/built" "$built/$package"
 	"$apk" extract --allow-untrusted \
