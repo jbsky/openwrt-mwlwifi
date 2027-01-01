@@ -4,20 +4,19 @@ Each check is made on the air, with a real client, on a router in service.
 
 | | Pass | Fail | Do not apply |
 |---|---|---|---|
-| WRT3200ACM, 2.4 GHz | 75 | 5 | 5 |
-| WRT3200ACM, 5 GHz | 58 | 6 | 7 |
-| WRT1900AC v1, 5 GHz | 41 | 4 | 25 |
+| WRT3200ACM, 2.4 GHz | 75 | 4 | 5 |
+| WRT3200ACM, 5 GHz | 57 | 6 | 7 |
+| WRT1900AC v1, 5 GHz | 42 | 3 | 25 |
 
-- WRT3200ACM: 28 December, firmware 9.3.240.14, OpenWrt 25.12.6. The driver has been rebased on `master` since. At 5 GHz, 19 checks were made in a second run: in the first one the client of the bench could no longer join, from some point on.
-- WRT1900AC v1: 30 December, a bench build of the firmware just before 7.2.240.95. The 2.4 GHz radio has not been through the series.
+- 1 January 2027, OpenWrt 25.12.6, the driver of the release candidate, firmwares 9.3.240.15 and 7.2.240.96.
+- The mesh with SAE is from a run of 28 December, with 9.3.240.14: it is in the list below, not in these numbers.
+- The 2.4 GHz radio of the WRT1900AC has not been through the series.
 
 ## What fails
 
 - **transmit power**, everywhere: the setting changes nothing;
 - **WPA and WPA2 together with TKIP and CCMP**, 88W8964: nobody can join, as in `master`;
 - **`iw set bitrates`**, 88W8964: refused;
-- **WPA2-Enterprise asked again every 8 s**, 88W8964 at 2.4 GHz: the client left once;
-- **five classes of traffic**, 88W8864: one of the five gets 75 Mbit/s, the others 324 and more;
 - **HT40- and the channel switch**, 5 GHz: the client of the bench has to stay on channel 36, so this says nothing of the router.
 
 ## What does not apply
@@ -80,8 +79,8 @@ Empty: not a check of that band. "client": the router is the client.
 | setting hidden name | pass | pass | pass |
 | beacon changed while the BSS runs | pass | pass | pass |
 | rates chosen by the host | **fail** | **fail** | pass |
-| WPA2-Enterprise, asked again every 8 s | **fail** | pass | pass |
-| five classes of traffic in a row | pass | pass | **fail** |
+| WPA2-Enterprise, asked again every 8 s | pass | pass | pass |
+| five classes of traffic in a row | pass | pass | pass |
 | survey | pass | pass | pass |
 | scan | pass | pass | pass |
 | monitor | pass | pass | pass |

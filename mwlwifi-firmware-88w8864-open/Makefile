@@ -3,12 +3,12 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=mwlwifi-firmware-88w8864-open
-PKG_VERSION:=7.2.240.95
+PKG_VERSION:=7.2.240.96
 PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL:=https://github.com/jbsky/88w8864-open
-PKG_SOURCE_VERSION:=29d71b08c0a49818e321ab60d9d58a96ec8823a8
+PKG_SOURCE_VERSION:=90e69a0cfc55721f29a53f31cb78cc6fe4636875
 # the hash of the archive changes with the OpenWrt version; the commit id does not
 PKG_MIRROR_HASH:=skip
 

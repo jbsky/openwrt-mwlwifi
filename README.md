@@ -91,8 +91,8 @@ each of the servers it cannot reach.
 
 Then switch the router off and on again: a reboot does not reset the radios.  On an 88W8864, `dmesg | grep 'beacons built'` now says
 `beacons built by mac80211 (open firmware)` for each radio with the open firmware, `by the firmware` with Marvell's.  On an 88W8964,
-`dmesg | grep 'firmware version'` says `0x903f0` and two more digits with the open firmware (`0x903f00e`
-is 9.3.240.14), `0x903020c` with Marvell's.
+`dmesg | grep 'firmware version'` says `0x903f0` and two more digits with the open firmware (`0x903f00f`
+is 9.3.240.15), `0x903020c` with Marvell's.
 
 For 160 MHz on a WRT3200ACM or WRT32X, see
 [Country and DFS](https://github.com/jbsky/mwlwifi/tree/open-firmware#country-and-dfs-on-the-wrt3200acm-and-wrt32x):
